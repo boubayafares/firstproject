@@ -1,0 +1,66 @@
+[
+    {
+        "id": 1,
+        "name": "Lionel Messi",
+        "number": 10,
+        "team": "home",
+        "position": "FWD",
+        "imageUrl": "assets/images/messi.svg",
+        "stats": {
+            "pace": 85,
+            "shooting": 92,
+            "passing": 91,
+            "dribbling": 95,
+            "defense": 38,
+            "physical": 65
+        }
+    },
+    {
+        "id": 2,
+        "name": "Cristiano Ronaldo",
+        "number": 7,
+        "team": "away",
+        "position": "FWD",
+        "imageUrl": "assets/images/ronaldo.svg",
+        "stats": {
+            "pace": 81,
+            "shooting": 93,
+            "passing": 80,
+            "dribbling": 85,
+            "defense": 35,
+            "physical": 75
+        }
+    },
+    {
+        "id": 3,
+        "name": "Kevin De Bruyne",
+        "number": 17,
+        "team": "home",
+        "position": "MID",
+        "imageUrl": "assets/images/debruyne.svg",
+        "stats": {
+            "pace": 76,
+            "shooting": 86,
+            "passing": 93,
+            "dribbling": 87,
+            "defense": 60,
+            "physical": 74
+        }
+    },
+    {
+        "id": 4,
+        "name": "Virgil van Dijk",
+        "number": 4,
+        "team": "away",
+        "position": "DEF",
+        "imageUrl": "assets/images/vandijk.svg",
+        "stats": {
+            "pace": 78,
+            "shooting": 60,
+            "passing": 71,
+            "dribbling": 70,
+            "defense": 91,
+            "physical": 86
+        }
+    }
+]

@@ -1,0 +1,47 @@
+<div class="settings-container">
+    <h2>System Settings</h2>
+
+    <div class="settings-group">
+        <h3>General Preferences</h3>
+        <div class="setting-item">
+            <div class="setting-info">
+                <span class="setting-title">Enable Sound Effects</span>
+                <span class="setting-desc">Play stadium sounds and match events.</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" [checked]="settings().soundEffects"
+                    (change)="toggleSound($any($event.target).checked)">
+                <span class="slider round"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <span class="setting-title">Dark Mode</span>
+                <span class="setting-desc">Always on for professional mode.</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked disabled>
+                <span class="slider round"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="settings-group danger-zone">
+        <h3>Danger Zone</h3>
+        <div class="setting-item">
+            <div class="setting-info">
+                <span class="setting-title">Restart Server</span>
+                <span class="setting-desc">Reboots the game simulation engine.</span>
+            </div>
+            <button class="btn danger">Restart</button>
+        </div>
+        <div class="setting-item">
+            <div class="setting-info">
+                <span class="setting-title">Clear Cache</span>
+                <span class="setting-desc">Removes all temporary match data.</span>
+            </div>
+            <button class="btn warning">Clear</button>
+        </div>
+    </div>
+</div>

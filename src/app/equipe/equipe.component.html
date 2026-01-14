@@ -1,0 +1,4 @@
+@for (player of players(); track player.id) {
+<app-jouer [player]="player" [is3d]="is3d()" [style.left.%]="player.x" [style.top.%]="player.y">
+</app-jouer>
+}

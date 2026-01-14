@@ -1,0 +1,4 @@
+<div class="player" [class.home]="player().team === 'home'" [class.away]="player().team === 'away'"
+    [class.view-3d-item]="is3d()">
+    {{ player().number }}
+</div>

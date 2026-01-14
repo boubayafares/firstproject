@@ -1,0 +1,46 @@
+<div class="overview-container">
+    <div class="stats-grid">
+        <div class="card">
+            <h3>Active Matches</h3>
+            <p class="value">1</p>
+            <p class="trend up">+100%</p>
+        </div>
+        <div class="card">
+            <h3>Registered Users</h3>
+            <p class="value">1,240</p>
+            <p class="trend up">+5%</p>
+        </div>
+        <div class="card">
+            <h3>Server Load</h3>
+            <p class="value">12%</p>
+            <p class="trend down">-2%</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Recent Activity Logs</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Event</th>
+                    <th>User</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let log of logs()">
+                    <td>{{ log.time }}</td>
+                    <td>{{ log.event }}</td>
+                    <td>{{ log.user }}</td>
+                    <td>
+                        <span class="status" [class.success]="log.status === 'Success'"
+                            [class.error]="log.status === 'Failed'" [class.warning]="log.status === 'Warning'">
+                            {{ log.status }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

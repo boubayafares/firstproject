@@ -1,0 +1,48 @@
+<div class="profile-container" *ngIf="player(); else loading">
+    <div class="player-card">
+        <div class="top-info">
+            <div class="number">{{ player()!.number }}</div>
+            <div class="team">{{ player()!.team }} TEAM</div>
+        </div>
+        <div class="avatar-container">
+            <app-avatar [name]="player()!.name" [size]="150" [image]="player()!.imageUrl"></app-avatar>
+        </div>
+        <div class="name">
+            <h1>{{ player()!.name }}</h1>
+            <h2>{{ player()!.position }}</h2>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="label">PAC</span>
+                <span class="value">{{ player()!.stats.pace }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">SHO</span>
+                <span class="value">{{ player()!.stats.shooting }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">PAS</span>
+                <span class="value">{{ player()!.stats.passing }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">DRI</span>
+                <span class="value">{{ player()!.stats.dribbling }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">DEF</span>
+                <span class="value">{{ player()!.stats.defense }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">PHY</span>
+                <span class="value">{{ player()!.stats.physical }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #loading>
+    <div class="profile-container">
+        <p style="color: white; text-align: center; margin-top: 50px;">Loading Player...</p>
+    </div>
+</ng-template>

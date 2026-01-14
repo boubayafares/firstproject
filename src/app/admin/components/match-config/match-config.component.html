@@ -1,0 +1,42 @@
+<div class="config-container">
+    <h2>Match Configuration</h2>
+
+    <div class="config-card">
+        <div class="form-group">
+            <label>Match Duration (Minutes)</label>
+            <input #duration type="number" [value]="settings().matchDuration">
+            <p class="hint">Standard is 90 mins.</p>
+        </div>
+
+        <div class="form-group">
+            <label>AI Difficulty Level</label>
+            <select #difficulty [value]="settings().difficulty">
+                <option>Easy</option>
+                <option>Normal</option>
+                <option>Hard</option>
+                <option>Expert</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Weather Condition</label>
+            <select>
+                <option>Clear</option>
+                <option>Rainy</option>
+                <option>Snowy</option>
+            </select>
+            <p class="hint">Visual effects only in 3D mode.</p>
+        </div>
+
+        <div class="form-group">
+            <label>Stadium Ambience</label>
+            <input type="range" min="0" max="100" value="80">
+        </div>
+
+        <div class="actions">
+            <button class="btn primary" (click)="saveConfig(duration.value, difficulty.value)">Apply
+                Configuration</button>
+            <button class="btn secondary">Reset to Default</button>
+        </div>
+    </div>
+</div>

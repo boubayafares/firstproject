@@ -1,0 +1,42 @@
+<div class="users-container">
+    <div class="header-actions">
+        <h2>User Management</h2>
+        <button class="add-btn">+ Add User</button>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Last Login</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let user of users">
+                    <td>#{{ user.id }}</td>
+                    <td>
+                        <div class="user-cell">
+                            <div class="avatar">{{ user.name.charAt(0) }}</div>
+                            <span>{{ user.name }}</span>
+                        </div>
+                    </td>
+                    <td><span class="role-badge">{{ user.role }}</span></td>
+                    <td>
+                        <span class="status-dot" [class.active]="user.status === 'Active'"></span>
+                        {{ user.status }}
+                    </td>
+                    <td>{{ user.lastLogin }}</td>
+                    <td>
+                        <button class="action-btn">Edit</button>
+                        <button class="action-btn delete">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

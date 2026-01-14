@@ -1,0 +1,493 @@
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #1a1a1a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    perspective: 1500px;
+    overflow: hidden;
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    z-index: 100;
+    position: relative;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    color: #000;
+    font-weight: 700;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button.secondary {
+    background: linear-gradient(135deg, #03a9f4, #0288d1);
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.stadium-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+}
+
+.stadium-container.view-3d {
+    transform: rotateX(55deg) rotateZ(0deg) translateY(-50px) scale(0.9);
+}
+
+/* --- Stands --- */
+.stands {
+    width: 900px;
+    height: 80px;
+    background: #333;
+    position: relative;
+    transform-style: preserve-3d;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.top-stand {
+    border-bottom: 5px solid #555;
+    background: linear-gradient(180deg, #222, #444);
+    transform-origin: bottom;
+    transform: rotateX(-5deg);
+    z-index: -1;
+}
+
+.bottom-stand {
+    border-top: 5px solid #555;
+    background: linear-gradient(0deg, #222, #444);
+    transform-origin: top;
+    transform: rotateX(5deg);
+    z-index: 100;
+}
+
+.stands .crowd {
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.2) 2px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 8px 8px, 4px 4px;
+    opacity: 0.6;
+}
+
+/* --- Pitch --- */
+.pitch-container {
+    position: relative;
+    width: 800px;
+    height: 520px;
+    background-color: #2e7d32;
+    border: 4px solid #fff;
+    /* Touchlines and Goal lines */
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    box-sizing: content-box;
+    transform-style: preserve-3d;
+    background:
+        repeating-linear-gradient(90deg,
+            #3a8e40 0,
+            #3a8e40 50px,
+            #4fae56 50px,
+            #4fae56 100px);
+}
+
+.pitch-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pitch {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: visible;
+    transform-style: preserve-3d;
+}
+
+/* Field Markings */
+.line,
+.circle,
+.area,
+.spot,
+.arc {
+    position: absolute;
+    border-color: rgba(255, 255, 255, 0.9);
+    border-style: solid;
+    border-width: 0;
+    box-sizing: border-box;
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+    z-index: 1;
+}
+
+.center-line {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: translateX(-50%);
+}
+
+.center-circle {
+    top: 50%;
+    left: 50%;
+    width: 130px;
+    /* Adjusted for better scale */
+    height: 130px;
+    border-width: 2px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.center-circle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Penalty Area (16.5m) */
+.penalty-area {
+    top: 50%;
+    width: 130px;
+    height: 320px;
+    border-width: 2px;
+    transform: translateY(-50%);
+}
+
+.penalty-area.left {
+    left: 0;
+    border-left: 0;
+}
+
+.penalty-area.right {
+    right: 0;
+    border-right: 0;
+}
+
+/* Goal Area (5.5m) */
+.goal-area {
+    top: 50%;
+    width: 45px;
+    height: 146px;
+    /* Approx scale */
+    border-width: 2px;
+    transform: translateY(-50%);
+}
+
+.goal-area.left {
+    left: 0;
+    border-left: 0;
+}
+
+.goal-area.right {
+    right: 0;
+    border-right: 0;
+}
+
+/* Penalty Spot */
+.spot {
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.penalty-spot.left {
+    left: 90px;
+}
+
+/* ~11m scaled */
+.penalty-spot.right {
+    right: 90px;
+}
+
+/* Penalty Arcs */
+.arc {
+    top: 50%;
+    width: 80px;
+    height: 80px;
+    border-width: 2px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.penalty-arc.left {
+    left: 90px;
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+    transform: translate(-50%, -50%);
+}
+
+.penalty-arc.right {
+    right: 90px;
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+    transform: translate(50%, -50%);
+}
+
+/* Goals */
+.goal {
+    top: 50%;
+    width: 25px;
+    height: 60px;
+    /* 7.32m scaled */
+    border: 4px solid #eee;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255, 255, 255, 0.2) 4px, rgba(255, 255, 255, 0.2) 6px);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.left-goal {
+    left: -25px;
+    border-right: 0;
+}
+
+.right-goal {
+    right: -25px;
+    border-left: 0;
+}
+
+
+/* --- Corner Flags --- */
+.corner {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    /* Pole height */
+    background-color: #eee;
+    /* Pole color */
+    z-index: 10;
+    transform-style: preserve-3d;
+}
+
+/* Flag triangle */
+.corner::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 100%;
+    /* Point outward right by default */
+    width: 0;
+    height: 0;
+    border-top: 8px solid red;
+    border-right: 12px solid transparent;
+    transform-origin: left top;
+}
+
+/* Positioning Corners */
+/* Note: Corners are on the intersection of lines, so 0,0 relative to pitch container */
+.top-left {
+    top: -20px;
+    left: -2px;
+}
+
+/* Lift pole up */
+.top-right {
+    top: -20px;
+    right: -2px;
+}
+
+.bottom-left {
+    bottom: 0;
+    left: -2px;
+    transform: translateY(-100%);
+}
+
+/* Anchor at bottom */
+.bottom-right {
+    bottom: 0;
+    right: -2px;
+    transform: translateY(-100%);
+}
+
+.top-left::after {
+    border-top-color: #f44336;
+}
+
+.top-right::after {
+    left: auto;
+    right: 100%;
+    border-right: none;
+    border-left: 12px solid transparent;
+    border-top-color: #f44336;
+}
+
+.bottom-left::after {
+    border-top-color: #f44336;
+}
+
+.bottom-right::after {
+    left: auto;
+    right: 100%;
+    border-right: none;
+    border-left: 12px solid transparent;
+    border-top-color: #f44336;
+}
+
+/* 3D Corner Flags: Stand up */
+.stadium-container.view-3d .corner {
+    height: 30px;
+    /* Taller in 3D */
+    transform: rotateX(-90deg) translateY(-50%);
+    /* Rotate to stand perpendicular to ground */
+    top: 0;
+    bottom: auto;
+    /* Reset top for 3D relative positioning override if needed, but let's stick to relative */
+}
+
+/* Re-adjust positions for 3D specifically to sit on corners */
+.stadium-container.view-3d .top-left {
+    transform: translate(-50%, -50%) rotateX(-90deg);
+    top: 0;
+    left: 0;
+}
+
+.stadium-container.view-3d .top-right {
+    transform: translate(50%, -50%) rotateX(-90deg);
+    top: 0;
+    right: 0;
+}
+
+.stadium-container.view-3d .bottom-left {
+    transform: translate(-50%, 50%) rotateX(-90deg);
+    bottom: 0;
+    left: 0;
+    top: auto;
+}
+
+.stadium-container.view-3d .bottom-right {
+    transform: translate(50%, 50%) rotateX(-90deg);
+    bottom: 0;
+    right: 0;
+    top: auto;
+}
+
+/* --- Players & Ball (Existing Styles Preserved/Refined) --- */
+/* Player styles moved to JouerComponent */
+
+.ball {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background-color: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    transition: top 0.3s linear, left 0.3s linear, transform 0.5s ease;
+    background: radial-gradient(circle at 4px 4px, rgba(255, 255, 255, 1), #ddd 40%, #555 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.stadium-container.view-3d .ball {
+    transform: translate(-50%, -50%) rotateX(-55deg) translateY(-5px) scale(1.5);
+    box-shadow: 0 10px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* Scoreboard */
+.scoreboard-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 30px;
+    border-radius: 0 0 15px 15px;
+    margin-bottom: 20px;
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    border: 1px solid #444;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 200;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.score {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ffc107;
+    text-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+}
+
+.team-name {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+.timer {
+    font-size: 1.5rem;
+    font-weight: bold;
+    opacity: 0.9;
+}
+
+.event-log {
+    background: rgba(255, 255, 255, 0.9);
+    color: black;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    animation: popIn 0.3s ease-out;
+    position: relative;
+    z-index: 200;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

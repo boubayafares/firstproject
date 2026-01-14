@@ -1,0 +1,107 @@
+<div class="coach-dashboard">
+    <header>
+        <div class="team-logo">
+            <span class="icon">⚽</span> TEAM MANAGER <a href="/"
+                style="font-size: 0.8rem; text-decoration: none; color: #ffeb3b; border: 1px solid #ffeb3b; padding: 2px 5px; border-radius: 4px; margin-left: 10px;">HOME</a>
+        </div>
+
+        <div class="coach-profile-summary">
+            <div class="coach-details">
+                <span class="c-name">Coach Mike</span>
+                <span class="c-level">Level 50 Tactician</span>
+            </div>
+            <div class="c-avatar">CS</div>
+        </div>
+
+        <div class="match-status">NEXT MATCH: TODAY 20:00</div>
+    </header>
+
+    <div class="layout">
+        <!-- Sidebar: Roster -->
+        <div class="panel roster-panel">
+            <h3>Squad List</h3>
+            <ul class="player-list">
+                @for (player of players; track player.number) {
+                <li class="player-item">
+                    <span class="number">{{ player.number }}</span>
+                    <span class="name">{{ player.name }}</span>
+                    <span class="position">{{ player.pos }}</span>
+                    <span class="status" [class.fit]="player.fit">{{ player.fit ? 'FIT' : 'INJ' }}</span>
+                </li>
+                }
+            </ul>
+        </div>
+
+        <!-- Main: Tactics Board -->
+        <div class="panel tactics-panel">
+            <div class="tactics-header">
+                <h3>Tactical Board</h3>
+                <div class="controls">
+                    <select>
+                        <option>4-4-2 Standard</option>
+                        <option>4-3-3 Attack</option>
+                        <option>3-5-2 Defense</option>
+                    </select>
+                    <button class="save-btn">APPLY TACTICS</button>
+                </div>
+            </div>
+
+            <div class="pitch-preview">
+                <!-- Simple representation of pitch -->
+                <div class="center-circle"></div>
+                <div class="preview-player p1">GK</div>
+                <div class="preview-player p2">LB</div>
+                <div class="preview-player p3">CB</div>
+                <div class="preview-player p4">CB</div>
+                <div class="preview-player p5">RB</div>
+                <div class="preview-player p6">LM</div>
+                <!-- ... Just illustrative -->
+            </div>
+        </div>
+
+        <!-- Right: Stats -->
+        <div class="panel stats-panel">
+            <h3>Team Stats</h3>
+            <div class="stat-row">
+                <span>Possession</span>
+                <div class="bar">
+                    <div class="fill" style="width: 55%"></div>
+                </div>
+                <span>55%</span>
+            </div>
+            <div class="stat-row">
+                <span>Pass Accuracy</span>
+                <div class="bar">
+                    <div class="fill" style="width: 82%"></div>
+                </div>
+                <span>82%</span>
+            </div>
+            <div class="stat-row">
+                <span>Stamina</span>
+                <div class="bar">
+                    <div class="fill" style="width: 90%"></div>
+                </div>
+                <span>90%</span>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="panel settings-panel">
+            <h3>Team Settings</h3>
+            <div class="settings-grid">
+                <div class="setting-row">
+                    <label>Training Intensity</label>
+                    <input #intensity type="range" min="1" max="10" [value]="trainingIntensity"
+                        (input)="trainingIntensity = Number($any(intensity).value)">
+                    <span>{{ trainingIntensity }}</span>
+                </div>
+                <div class="setting-row">
+                    <label>Auto-Substitutions</label>
+                    <input #subs type="checkbox" [checked]="autoSubs">
+                </div>
+                <button class="save-btn" (click)="saveSettings(intensity.value, subs.checked)">Update Team
+                    Settings</button>
+            </div>
+        </div>
+    </div>
+</div>

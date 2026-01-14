@@ -1,0 +1,75 @@
+<div class="scoreboard-container">
+    <div class="score-box home">
+        <span class="team-name">HOME</span>
+        <span class="score">{{ homeScore() }}</span>
+    </div>
+    <div class="timer">{{ formattedTime }}</div>
+    <div class="score-box away">
+        <span class="score">{{ awayScore() }}</span>
+        <span class="team-name">AWAY</span>
+    </div>
+</div>
+<div class="event-log" *ngIf="lastEvent()">
+    {{ lastEvent() }}
+</div>
+
+<div class="controls">
+    <button (click)="toggleMatch()">
+        {{ isPlaying() ? 'Pause Match' : 'Start Match' }}
+    </button>
+    <button (click)="toggle3d()" class="secondary">
+        {{ is3d() ? '2D View' : '3D View' }}
+    </button>
+</div>
+
+<div class="stadium-container" [class.view-3d]="is3d()">
+    <div class="stands top-stand">
+        <div class="crowd"></div>
+    </div>
+
+    <div class="pitch-container">
+        <div class="pitch">
+            <!-- Grass Stripes/Pattern via CSS -->
+
+            <!-- Field Markings -->
+            <div class="line center-line"></div>
+            <div class="circle center-circle"></div>
+
+            <!-- Left Penalty Area -->
+            <div class="area penalty-area left"></div>
+            <div class="area goal-area left"></div>
+            <div class="spot penalty-spot left"></div>
+            <div class="arc penalty-arc left"></div>
+
+            <!-- Right Penalty Area -->
+            <div class="area penalty-area right"></div>
+            <div class="area goal-area right"></div>
+            <div class="spot penalty-spot right"></div>
+            <div class="arc penalty-arc right"></div>
+
+            <!-- Corners -->
+            <div class="corner top-left"></div>
+            <div class="corner top-right"></div>
+            <div class="corner bottom-left"></div>
+            <div class="corner bottom-right"></div>
+
+            <!-- Goals -->
+            <div class="goal left-goal"></div>
+            <div class="goal right-goal"></div>
+
+            <!-- Logic: Players -->
+            <!-- Logic: Teams -->
+            <app-equipe [players]="homePlayers()" [is3d]="is3d()"></app-equipe>
+            <app-equipe [players]="awayPlayers()" [is3d]="is3d()"></app-equipe>
+
+            <!-- Logic: Ball -->
+            <div class="ball" [style.left.%]="ball().x" [style.top.%]="ball().y">
+            </div>
+
+        </div>
+    </div>
+
+    <div class="stands bottom-stand">
+        <div class="crowd"></div>
+    </div>
+</div>

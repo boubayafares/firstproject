@@ -1,0 +1,20 @@
+[
+    {
+        "id": 101,
+        "name": "Pep Guardiola",
+        "team": "home",
+        "level": "Elite Tactician",
+        "style": "Possession",
+        "imageUrl": "assets/images/pep.svg",
+        "winRate": "75%"
+    },
+    {
+        "id": 102,
+        "name": "Jurgen Klopp",
+        "team": "away",
+        "level": "Motivational Expert",
+        "style": "Gegenpressing",
+        "imageUrl": "assets/images/klopp.svg",
+        "winRate": "70%"
+    }
+]

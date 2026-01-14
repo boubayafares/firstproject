@@ -1,0 +1,4 @@
+:host {
+    /* Container transparent to layout */
+    display: contents;
+}
